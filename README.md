@@ -1,6 +1,6 @@
 # WaiLun · Waterdrop
 
-[简体中文](README.zh-CN.md) · [GitHub profile](https://github.com/waylone123)
+**[View live portfolio](https://profile-of.soowailun0709.workers.dev/)** · [简体中文](README.zh-CN.md) · [GitHub profile](https://github.com/waylone123)
 
 I’m Soo Wai Lun. I built this portfolio around a single water drop. Scroll and watch it turn into a sun, frame a research notebook, then open a window onto a small planet.
 
