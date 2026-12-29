@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="version" content="WaiLun Waterdrop v10">
+<meta name="version" content="WaiLun Waterdrop v11">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WaiLun — Creative Developer</title>
@@ -239,31 +239,31 @@ main{pointer-events:none}
 #game .corner{bottom:9svh;text-shadow:0 2px 12px #000}
 #game .corner p{max-width:min(33vw,22em);text-wrap:pretty}
 #game .row{margin-top:20px;gap:10px}
-#game .btn,#guide .btn{padding:0 20px;height:48px;font-size:14px;text-shadow:none}
+#game .btn,:is(#guide,#denTour) .btn{padding:0 20px;height:48px;font-size:14px;text-shadow:none}
 .glass.launch::before{content:"";position:static;inset:auto;width:11px;height:13px;border-radius:0;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%);margin-right:9px;opacity:1;z-index:0}
 .launch:hover{background:var(--ember)}
 html:has(dialog[open]){overflow:hidden}
 dialog{margin:auto;border:1px solid #ffffff30;color:var(--bone);font:inherit;background:#090909;width:min(620px,94vw);max-height:92dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#020204b0;backdrop-filter:blur(12px)}
-#guide{padding:clamp(20px,4vw,38px);border-radius:32px;background:radial-gradient(ellipse at 95% 0%,#743d1a66,transparent 48%),#111112ea;box-shadow:inset 0 1px 1px #ffffff24,0 30px 100px #0009}
-#guide[open]{animation:arrive .32s ease-out}
+:is(#guide,#denTour){padding:clamp(20px,4vw,38px);border-radius:32px;background:radial-gradient(ellipse at 95% 0%,#743d1a66,transparent 48%),#111112ea;box-shadow:inset 0 1px 1px #ffffff24,0 30px 100px #0009}
+:is(#guide,#denTour)[open]{animation:arrive .32s ease-out}
 @keyframes arrive{from{opacity:0;transform:translateY(12px)}}
-#guide h3{font-size:clamp(38px,6vw,64px);letter-spacing:-.06em;line-height:1.12}
-#guide small,#player small{color:var(--ember);letter-spacing:.18em;font-size:11px}
-#guide .close{position:absolute;right:20px;top:20px;width:42px;height:42px;font-size:25px}
-#guide dl{margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;line-height:1.5;font-size:15px}
-#guide dt{font-weight:600}
-#guide dd,#guide p{color:#c4c0ba}
-#guide p{border-top:1px solid #ffffff24;padding-top:16px;margin:0;max-width:none;font-size:14px}
-#guide .row{margin-top:22px;align-items:center}
-#guide a{margin-left:auto;font-size:14px;color:var(--ember)}
+:is(#guide,#denTour) h3{font-size:clamp(38px,6vw,64px);letter-spacing:-.06em;line-height:1.12}
+:is(#guide,#denTour) small,#player small{color:var(--ember);letter-spacing:.18em;font-size:11px}
+:is(#guide,#denTour) .close{position:absolute;right:20px;top:20px;width:42px;height:42px;font-size:25px}
+:is(#guide,#denTour) dl{margin:22px 0;display:grid;grid-template-columns:auto 1fr;gap:14px 20px;line-height:1.5;font-size:15px}
+:is(#guide,#denTour) dt{font-weight:600}
+:is(#guide,#denTour) dd,:is(#guide,#denTour) p{color:#c4c0ba}
+:is(#guide,#denTour) p{border-top:1px solid #ffffff24;padding-top:16px;margin:0;max-width:none;font-size:14px}
+:is(#guide,#denTour) .row{margin-top:22px;align-items:center}
+:is(#guide,#denTour) a{margin-left:auto;font-size:14px;color:var(--ember)}
 #player{width:100%;height:100dvh;max-width:none;max-height:none;border:0;overflow:hidden}
 #player[open]{display:flex;flex-direction:column}
 #player div{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px;border-bottom:1px solid #ffffff22;font-size:14px}
 #player button{height:100%}
 #player iframe{border:0;width:100%;flex:1;min-height:0}
 @media(max-width:960px){
-#game .btn,#guide .btn,.herofoot .btn{height:44px;padding:0 14px;font-size:13px}
+#game .btn,:is(#guide,#denTour) .btn,.herofoot .btn{height:44px;padding:0 14px;font-size:13px}
 #game .corner p{font-size:15px}
 .herofoot .row{gap:7px}
 }
@@ -271,10 +271,10 @@ dialog::backdrop{background:#020204b0;backdrop-filter:blur(12px)}
 #game .corner{bottom:5svh}
 #game .corner p{max-width:min(100%,24em);margin:0;line-height:1.45}
 #game .row{margin-top:14px}
-#guide dl{gap:12px;font-size:14px}
+:is(#guide,#denTour) dl{gap:12px;font-size:14px}
 }
 @media(max-height:520px){#game .corner{bottom:4svh}#game .row{margin-top:9px}#game .corner p{font-size:13px;max-width:42vw}}
-@media(prefers-reduced-motion:reduce){#guide[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){:is(#guide,#denTour)[open]{animation:none}}
 /* Deep space / typography and safe areas */
 :root{--aqua:#8fd3ff;--gutter:clamp(24px,4vw,64px);--safe:calc(32px + env(safe-area-inset-bottom))}
 .stick{position:fixed;inset:0;visibility:hidden;padding:96px var(--gutter) var(--safe)}
@@ -411,7 +411,13 @@ section.in .themehead>:nth-child(3){animation-delay:140ms}}
   #contact .giant span{flex:none}
 }
 </style>
-</head>
+<style>
+:is(#denTour,#guide){overflow-y:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+:is(#denTour,#guide) .intro{border:0;padding:0;margin-top:14px;font-size:16px;line-height:1.6;color:var(--bone)}
+:is(#denTour,#guide) dt{color:var(--ember)}
+:is(#denTour,#guide) small{display:block;padding-right:42px;letter-spacing:.11em;margin-bottom:9px}
+@media(max-width:540px){:is(#denTour,#guide) dl{grid-template-columns:1fr;gap:5px}:is(#denTour,#guide) dd+dt{margin-top:10px}:is(#denTour,#guide) .intro{font-size:15px}:is(#denTour,#guide) small{font-size:10px}:is(#denTour,#guide) .row{gap:8px}}
+</style></head>
 <body>
 <noscript>请用浏览器打开下载的 HTML 并允许 JavaScript。Open the downloaded file in a browser with JavaScript enabled.</noscript>
 <output id="startupIssue" hidden style="position:fixed;inset:auto 4% 4%;z-index:500;padding:16px;border-radius:16px;color:white;background:#231e2f;font:14px/1.5 system-ui;overflow-wrap:anywhere"></output>
@@ -467,8 +473,8 @@ section.in .themehead>:nth-child(3){animation-delay:140ms}}
 
 <section id="paper"><div class="stick"><div class="center top">
   <h2 data-en="Paper Den" data-cn="Paper Den"></h2>
-  <p data-en="A bilingual notebook for finding papers, comparing evidence and saving what matters." data-cn="一本中英双语论文手账。查找论文，对照原文，把值得重读的文章收好。"></p>
-  <div class="row"><button id="openDen" class="glass btn solid" data-en="Open Paper Den" data-cn="打开 Paper Den"></button><a class="glass btn" href="https://github.com/waylone123/paper-den" target="_blank" rel="noopener" data-en="View on GitHub" data-cn="在 GitHub 查看"></a></div>
+  <p data-en="Ask a question, compare two papers and explore your shelf in a three-storey 3D library." data-cn="用一句话找论文，并排读两篇研究，再到三层 3D 图书馆里翻看收藏。"></p>
+  <div class="row"><button id="openDen" class="glass btn solid" data-en="Open Paper Den" data-cn="打开 Paper Den"></button><button id="paperTour" class="glass btn" data-en="How it works" data-cn="功能与用法"></button></div>
 </div>
   <div class="sheet s1"></div><div class="sheet s2"></div>
   <div class="win">
@@ -482,8 +488,8 @@ section.in .themehead>:nth-child(3){animation-delay:140ms}}
   <h2 class="huge a" data-en="Star" data-cn="星尘"></h2>
   <h2 class="huge b" data-en="dust" data-cn="引力"></h2>
   <div class="copy corner">
-    <p data-en="Gather stardust, grow your core and unleash a gravity pulse to fight back." data-cn="吸引星尘，让星核不断进化。敌人靠近时，松手释放引力脉冲。"></p>
-    <div class="row"><button class="glass btn solid launch" data-en="Play Stardust" data-cn="开始游戏"></button><button class="glass btn" id="guideBtn" data-en="Game guide" data-cn="玩法指南"></button></div>
+    <p data-en="Hold to pull dust into your core. Release to blast enemies away. Or build a solar system in Sandbox." data-cn="按住吸收星尘，松手释放脉冲击退敌人。也可以进入沙盒，亲手摆出一片星系。"></p>
+    <div class="row"><button class="glass btn solid launch" data-en="Play Stardust" data-cn="开始游戏"></button><button class="glass btn" id="guideBtn" data-en="Design &amp; play" data-cn="设计与玩法"></button></div>
   </div>
 </div></section>
 
@@ -544,12 +550,26 @@ section.in .themehead>:nth-child(3){animation-delay:140ms}}
   <div class="giant" aria-hidden="true"><span>W</span><span>A</span><span>I</span><span>L</span><span>U</span><span>N</span></div>
 </div></section>
 </main>
+<dialog id="denTour" aria-labelledby="tourTitle">
+<button class="glass close" aria-label="Close / 关闭">×</button>
+<small>PYTHON　 /　 FASTAPI　 /　 THREE.JS</small>
+<h3 id="tourTitle">Paper <span style="color:var(--ember)">Den</span></h3>
+<p class="intro" data-en="I built Paper Den for the moment when I have a question but don’t know the academic keywords. Here’s a search you can try in English or Chinese." data-cn="我做 Paper Den，是因为查资料时常常有了问题，却不知道该搜哪些学术关键词。你可以用中文或英文试试下面这个问题。"></p>
+<dl>
+<dt  data-en="Find" data-cn="找论文"></dt><dd  data-en="Try “Does sleep improve memory?” Filter the results by year or open access. Open a title to read the abstract and follow the source link." data-cn="试着搜「睡眠能改善记忆力吗？」按年份或开放获取筛选，点开标题读摘要，再沿着来源链接查看原文。"></dd>
+<dt  data-en="Compare" data-cn="对比证据"></dt><dd  data-en="Choose + Compare on two papers, then Compare now. Check who took part, how memory was tested and where the findings differ. Missing evidence is marked." data-cn="在两篇论文上分别点「＋ 加入对比」，再点「开始对比」。看看研究对象是谁、怎么测试记忆、结论有何不同。原文没提到的地方会标出来。"></dd>
+<dt  data-en="Explore" data-cn="逛图书馆"></dt><dd  data-en="Save a paper and open Library. Walk with WASD or use the phone joystick and swipe to look around. Visit room 201 for notes, 202 for comparisons and 207 for your shelf." data-cn="收藏一篇论文，再点「图书馆」进入三层图书馆。电脑用 WASD 走动，手机用摇杆移动、滑动转向。去 201 写笔记，202 做对比，207 翻收藏。"></dd>
+</dl>
+<p  data-en="This demo uses temporary storage. Export your shelf as JSON to keep your notes." data-cn="在线演示使用临时存储。想保留笔记，请把收藏导出为 JSON 备份。"></p>
+<div class="row"><button class="glass btn solid" id="tourStart" data-en="Open Paper Den" data-cn="打开 Paper Den"></button><a href="https://github.com/waylone123/paper-den" target="_blank" rel="noopener">GitHub ↗</a></div>
+</dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
 <button class="glass close" aria-label="Close / 关闭">×</button>
-<small>SOO WAI LUN　 /　 WEBGL 2</small>
+<small>TYPESCRIPT　 /　 THREE.JS　 /　 WEBGL 2</small>
 <h3 id="guideTitle">Star<span style="color:var(--ember)">dust</span></h3>
+<p class="intro" data-en="I built the game around one decision. Keep pulling in dust to grow, or release now to push enemies away? The GPU tracks each particle’s position and speed, so a turn of your hand can bend a stream of dust into a spiral." data-cn="我把成长和反击放在同一个动作里。按住越久，吸来的星尘越多，但也要选好松手反击的时机。GPU 实时计算每颗星尘的位置和速度，所以指尖一转，星尘就会绕出螺旋。"></p>
 <dl>
-<dt data-en="Evolution" data-cn="开始进化"></dt><dd data-en="Feed your core with dust. Choose upgrades as you grow and take on bosses." data-cn="收集星尘喂养星核，每次升级选择能力，迎战首领。"></dd>
+<dt data-en="Evolution" data-cn="开始进化"></dt><dd data-en="Start here. Gather dust, choose an upgrade each time you evolve and save a pulse for the boss." data-cn="第一次玩可以从这里开始。吸收星尘，每次进化时选一项能力，等首领靠近再释放脉冲。"></dd>
 <dt data-en="Survival" data-cn="生存模式"></dt><dd data-en="Dodge wave after wave and beat your best score." data-cn="在一波波围攻中找到空隙，挑战最高分。"></dd>
 <dt data-en="Zen Mode" data-cn="自由星尘"></dt><dd data-en="Trace a spiral with your cursor and watch the dust follow." data-cn="轻轻画一道螺旋，看星尘沿着指尖的轨迹流动。"></dd>
 <dt data-en="Sandbox" data-cn="宇宙沙盒"></dt><dd data-en="Place celestial bodies and see how their gravity bends particle paths." data-cn="摆放天体，观察引力如何改变粒子的轨道。"></dd>
@@ -954,7 +974,7 @@ c.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.tou
 addEventListener('click',e=>{if(swallow){swallow=false;e.preventDefault();return}const t=e.target.closest('[data-go]');if(t)go(+t.dataset.go)});
 /* Native wheel, trackpad, touch and keyboard input all drive the same timeline. */
 function interruptJump(e){
-  if(!hop||e.ctrlKey||directory.open||guide.open||player.open)return;
+  if(!hop||e.ctrlKey||directory.open||guide.open||document.getElementById('denTour').open||player.open)return;
   if(e.type==='keydown'&&!['PageDown','PageUp','ArrowUp','ArrowDown','Home','End',' '].includes(e.key))return;
   P=hop.to;hop=null;
 }
@@ -963,7 +983,7 @@ addEventListener('wheel',interruptJump,{passive:true});
 addEventListener('touchstart',e=>{
   swipe=null;
   if(!mobile.matches){interruptJump(e);return}
-  if(e.touches.length!==1||directory.open||guide.open||document.querySelector("#denDialog")?.open||player.open||
+  if(e.touches.length!==1||directory.open||guide.open||document.getElementById('denTour').open||document.querySelector("#denDialog")?.open||player.open||
      e.target.closest('dialog,#nav,input,textarea,select')||window.visualViewport?.scale>1.01)return;
   const t=e.touches[0];
   swipe={x:t.clientX,y:t.clientY,id:t.identifier,page:hop?.to??Math.round(P),drag:held>=0};
@@ -976,7 +996,7 @@ addEventListener('touchmove',e=>{
 addEventListener('touchcancel',()=>swipe=null);
 addEventListener('touchend',e=>{
   const a=swipe;swipe=null;
-  if(!a||a.drag||e.touches.length||directory.open||guide.open||player.open)return;
+  if(!a||a.drag||e.touches.length||directory.open||guide.open||document.getElementById('denTour').open||player.open)return;
   const t=e.changedTouches[0];if(!t||t.identifier!==a.id)return;
   const dy=a.y-t.clientY,dx=a.x-t.clientX;
   if(Math.abs(dy)<Math.max(30,Math.min(46,innerHeight*.046))||Math.abs(dy)<Math.abs(dx)*1.25)return;
@@ -1012,7 +1032,7 @@ const orbitNodes=[$('.p1'),$('.p2'),$('.p3')];
 const ORBIT=[[.9,.3,.4,1.9],[1.3,.43,.24,4.4],[.55,.18,.62,.6]];
 function frame(now){
   requestAnimationFrame(frame);
-  if(document.querySelector("#denDialog")?.open||player.open||directory.open||guide.open||document.hidden||broken){last=now;return}
+  if(document.querySelector("#denDialog")?.open||player.open||directory.open||guide.open||document.getElementById('denTour').open||document.hidden||broken){last=now;return}
   const gap=Math.max(0,now-last),dt=Math.min(.033,gap/1000);last=now;if(!reduce)T+=dt;
   slow=gap>28&&gap<200?slow+1:Math.max(0,slow-1);if(slow>50&&quality>1){quality=Math.max(1,quality-.25);slow=0;resize()}
   if(!startTime)startTime=now;
@@ -1502,8 +1522,8 @@ const themes=(()=>{
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const hues=(x,y,z)=>Math.sin(x*3.1+y*1.7)*Math.sin(y*2.9-z*2.2)*Math.sin(z*3.3+x*1.3);
   const marks=[
-    {id:'paper',dir:norm([-.55,.3,.78]),hat:[1,.69,.4],en:'Paper Den',cn:'Paper Den',d:['A bilingual notebook for finding papers, comparing evidence and saving what matters.','中英双语论文手账：查找论文、对照原文、收好值得重读的文章。'],url:'https://github.com/waylone123/paper-den'},
-    {id:'star',dir:norm([.8,.42,.25]),hat:[.55,.45,1],en:'Stardust',cn:'星尘引力',d:['Gather stardust, grow your core and unleash a gravity pulse to fight back.','吸引星尘，让星核不断进化。敌人靠近时，松手释放引力脉冲。'],go:3},
+    {id:'paper',dir:norm([-.55,.3,.78]),hat:[1,.69,.4],en:'Paper Den',cn:'Paper Den',d:['Ask a question, compare two papers and explore your shelf in a three-storey 3D library.','中英双语论文手账：查找论文、对照原文、收好值得重读的文章。'],url:'https://github.com/waylone123/paper-den'},
+    {id:'star',dir:norm([.8,.42,.25]),hat:[.55,.45,1],en:'Stardust',cn:'星尘引力',d:['Hold to pull dust into your core. Release to blast enemies away. Or build a solar system in Sandbox.','按住吸收星尘，松手释放脉冲击退敌人。也可以进入沙盒，亲手摆出一片星系。'],go:3},
     {id:'lab',dir:norm([.05,-.45,-.9]),hat:[.35,.85,.85],en:'Gravity lab',cn:'星尘实验',d:['Drag water drops and stardust around in the browser.','在浏览器里拖动水滴和星尘。'],go:7}];
   const flat=d=>Math.max(...marks.map(k=>clamp((dot(d,k.dir)-.93)/.05)));
   const height=d=>{const n=hues(d[0]*1.3,d[1]*1.3,d[2]*1.3)*.2+hues(d[1]*2.6+1,d[2]*2.6,d[0]*2.6)*.08+.035,f=flat(d);return mix(n,.06,f)};
@@ -1840,7 +1860,12 @@ for(const cv of [c,$('#stage'),$('#dust')]){
 }
 document.addEventListener('visibilitychange',()=>last=performance.now());
 const guide=$('#guide'),player=$('#player');
-$('#guideBtn').onclick=()=>guide.showModal();
+const denTour=$('#denTour');
+function showProjectGuide(dialog){dialog.showModal();dialog.scrollTop=0}
+$('#guideBtn').onclick=()=>showProjectGuide(guide);
+$('#paperTour').onclick=()=>showProjectGuide(denTour);
+$('.close',denTour).onclick=()=>denTour.close();
+$('#tourStart').onclick=()=>{denTour.close();$('#openDen').click()};
 $('.close',guide).onclick=()=>guide.close();
 $('#experiment').onclick=()=>{guide.close();$$('#mode button')[1].click();go(7)};
 $$('.launch').forEach(btn=>btn.onclick=()=>{
